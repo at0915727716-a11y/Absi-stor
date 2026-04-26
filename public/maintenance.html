@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absi stor - المتجر تحت الصيانة</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="maintenance-container">
+        <div class="maintenance-content">
+            <h1>🔧</h1>
+            <h2>المتجر تحت الصيانة</h2>
+            <p id="maintenanceMessage">نعتذر عن الإزعاج، المتجر قيد الصيانة حاليًا. سيعود قريبًا.</p>
+            <p style="margin-top: 20px; color: #666;">شكرًا لتفهمك</p>
+        </div>
+    </div>
+
+    <script>
+        // محاولة جلب رسالة الصيانة من الخادم
+        async function loadMaintenanceMessage() {
+            try {
+                const response = await fetch('/api/admin/settings');
+                if (response.ok) {
+                    const settings = await response.json();
+                    const msgElement = document.getElementById('maintenanceMessage');
+                    if (msgElement && settings.maintenanceMessage) {
+                        msgElement.textContent = settings.maintenanceMessage;
+                    }
+                }
+            } catch (error) {
+                // استخدام الرسالة الافتراضية
+            }
+        }
+
+        loadMaintenanceMessage();
+    </script>
+
+</body>
+
+</html>

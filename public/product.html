@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absi stor - تفاصيل المنتج</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="/shop.html" class="logo">🏪 Absi stor</a>
+            <div class="cart-icon" id="cartIcon">
+                🛒
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="productDetail" class="product-detail">
+            <div style="text-align: center; grid-column: 1/-1;">جاري تحميل المنتج...</div>
+        </div>
+    </div>
+
+    <!-- السلة الجانبية -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>🛒 سلة التسوق</h3>
+            <button class="close-cart" id="closeCart">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p style="text-align: center; color: gray;">سلة فارغة</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">الإجمالي: <span id="cartTotal">0</span> د.ل</div>
+            <button class="checkout-btn" id="checkoutBtn">💳 إتمام الشراء</button>
+        </div>
+    </div>
+
+    <script src="js/product.js"></script>
+</body>
+
+</html>

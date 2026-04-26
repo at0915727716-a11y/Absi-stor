@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إتمام الشراء - Absi stor</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Tahoma', Arial, sans-serif;
+            background: #f5f5f5;
+            direction: rtl;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #1e3c72;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .cart-items {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .total {
+            font-size: 20px;
+            font-weight: bold;
+            text-align: left;
+            margin: 20px 0;
+            padding-top: 10px;
+            border-top: 2px solid #1e3c72;
+        }
+        button {
+            background: #2a5298;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 18px;
+            margin-top: 20px;
+        }
+        button:hover {
+            background: #1e3c72;
+        }
+        .error {
+            color: red;
+            margin-top: 10px;
+            display: none;
+            padding: 10px;
+            background: #fdecea;
+            border-radius: 5px;
+        }
+        .success {
+            color: green;
+            margin-top: 10px;
+            display: none;
+            padding: 10px;
+            background: #e8f5e9;
+            border-radius: 5px;
+        }
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+            color: #2a5298;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏪 إتمام الشراء - Absi stor</h1>
+        
+        <div class="form-group">
+            <label>👤 الاسم الكامل *</label>
+            <input type="text" id="customerName" placeholder="أدخل اسمك الكامل">
+        </div>
+        
+        <div class="form-group">
+            <label>📞 رقم الجوال *</label>
+            <input type="tel" id="customerPhone" placeholder="مثال: 0912345678">
+        </div>
+        
+        <div class="form-group">
+            <label>🏠 العنوان *</label>
+            <textarea id="customerAddress" placeholder="أدخل عنوانك بالكامل"></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label>🏷️ كود الخصم (اختياري)</label>
+            <input type="text" id="couponCode" placeholder="أدخل كود الخصم إن وجد">
+        </div>
+        
+        <div class="cart-items">
+            <h3>🛒 المنتجات المطلوبة</h3>
+            <div id="cartItemsList"></div>
+            <div class="total" id="totalAmount">💰 الإجمالي: 0 ريال</div>
+        </div>
+        
+        <div class="error" id="errorMsg"></div>
+        <div class="success" id="successMsg"></div>
+        <div class="loading" id="loadingMsg">جاري معالجة طلبك...</div>
+        
+        <button onclick="submitOrder()">✅ تأكيد الطلب وإرسال إلى واتساب</button>
+    </div>
+
+    <script>
+        let cart = [];
+        let total = 0;
+
+        function loadCart() {
+            const savedCart = localStorage.getItem('absi_cart');
+            if (!savedCart || JSON.parse(savedCart).length === 0) {
+                alert('السلة فارغة! سيتم تحويلك إلى المتجر.');
+                window.location.href = '/shop.html';
+                return;
+            }
+            cart = JSON.parse(savedCart);
+            calculateTotal();
+            displayCart();
+        }
+
+        function calculateTotal() {
+            total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        }
+
+        function displayCart() {
+            const container = document.getElementById('cartItemsList');
+            container.innerHTML = '';
+            
+            cart.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = `
+                    <span>${item.name}</span>
+                    <span>${item.quantity} × ${item.price} = ${item.price * item.quantity} ريال</span>
+                `;
+                container.appendChild(div);
+            });
+            
+            document.getElementById('totalAmount').innerHTML = `💰 الإجمالي: ${total} ريال`;
+        }
+
+        async function submitOrder() {
+            const customerName = document.getElementById('customerName').value;
+            const customerPhone = document.getElementById('customerPhone').value;
+            const customerAddress = document.getElementById('customerAddress').value;
+            const couponCode = document.getElementById('couponCode').value;
+            
+            if (!customerName || !customerPhone || !customerAddress) {
+                showError('يرجى ملء جميع الحقول المطلوبة');
+                return;
+            }
+            
+            const cartItems = cart.map(item => ({
+                productId: item.productId,
+                quantity: item.quantity
+            }));
+            
+            hideError();
+            showLoading();
+            
+            try {
+                const response = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        customerName,
+                        customerPhone,
+                        customerAddress,
+                        cartItems,
+                        couponCode: couponCode || null
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    localStorage.removeItem('absi_cart');
+                    showSuccess('تم استلام طلبك بنجاح!');
+                    
+                    if (data.whatsappLink) {
+                        const sendWhatsApp = confirm('هل تريد إرسال تفاصيل الطلب إلى المدير عبر واتساب؟');
+                        if (sendWhatsApp) {
+                            window.open(data.whatsappLink, '_blank');
+                        }
+                    }
+                    
+                    setTimeout(() => {
+                        window.location.href = '/shop.html';
+                    }, 3000);
+                } else {
+                    showError(data.error || 'حدث خطأ في إرسال الطلب');
+                }
+            } catch (error) {
+                showError('خطأ في الاتصال بالسيرفر: ' + error.message);
+            } finally {
+                hideLoading();
+            }
+        }
+
+        function showError(msg) {
+            const errorDiv = document.getElementById('errorMsg');
+            errorDiv.innerText = msg;
+            errorDiv.style.display = 'block';
+        }
+
+        function hideError() {
+            document.getElementById('errorMsg').style.display = 'none';
+        }
+
+        function showSuccess(msg) {
+            const successDiv = document.getElementById('successMsg');
+            successDiv.innerText = msg;
+            successDiv.style.display = 'block';
+        }
+
+        function showLoading() {
+            document.getElementById('loadingMsg').style.display = 'block';
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingMsg').style.display = 'none';
+        }
+
+        loadCart();
+    </script>
+</body>
+</html>

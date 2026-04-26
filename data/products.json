@@ -1,0 +1,35 @@
+[
+  {
+    "id": "p1",
+    "name": "سروال",
+    "price": 400,
+    "stock": 743,
+    "description": "سروال قطن ممتاز",
+    "category": "ملابس",
+    "discountPercent": 0,
+    "imageUrl": null,
+    "createdAt": "2026-04-26T12:00:00.000Z"
+  },
+  {
+    "id": "p2",
+    "name": "نعطاف",
+    "price": 52,
+    "stock": 21,
+    "description": "نعطاف رجالي",
+    "category": "عطور",
+    "discountPercent": 0,
+    "imageUrl": null,
+    "createdAt": "2026-04-26T12:00:00.000Z"
+  },
+  {
+    "id": "p3",
+    "name": "تي شيرت",
+    "price": 458,
+    "stock": 4,
+    "description": "تي شيرت قطني",
+    "category": "ملابس",
+    "discountPercent": 0,
+    "imageUrl": null,
+    "createdAt": "2026-04-26T12:00:00.000Z"
+  }
+]

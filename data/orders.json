@@ -1,0 +1,71 @@
+[
+  {
+    "id": 1777195640674,
+    "customerName": "عبدالسلام عبدالله الطاهر",
+    "customerPhone": "09418087437",
+    "customerAddress": "طرابلس",
+    "items": [
+      {
+        "id": 1777195507059,
+        "name": "سروال",
+        "price": 400,
+        "quantity": 3
+      }
+    ],
+    "total": 1200,
+    "status": "تم التوصيل",
+    "createdAt": "2026-04-26T09:27:20.674Z"
+  },
+  {
+    "orderId": "ORD-1777204472872-ow313d",
+    "customerName": "عبدالسلام عبدالله الطاهر",
+    "customerPhone": "0941087437",
+    "customerAddress": "طرابلس",
+    "items": [
+      {
+        "productId": "8b5fa759-75eb-4d7c-811e-c76350c11bc1",
+        "name": "uytyxru",
+        "quantity": 2,
+        "price": 458
+      },
+      {
+        "productId": "6f5214af-08a2-45e3-a240-6a31e8064fbb",
+        "name": "نةتفاىلا",
+        "quantity": 1,
+        "price": 52
+      }
+    ],
+    "total": 968,
+    "status": "قيد المراجعة",
+    "date": "2026-04-26T11:54:32.875Z"
+  },
+  {
+    "orderId": "ORD-1777207628350-vrkqdz",
+    "customerName": "عبدالسلام عبدالله الطاهر",
+    "customerPhone": "09258287",
+    "customerAddress": "خهعلغبلي",
+    "items": [
+      {
+        "productId": "p1",
+        "name": "سروال",
+        "quantity": 4,
+        "price": 400
+      },
+      {
+        "productId": "p2",
+        "name": "نعطاف",
+        "quantity": 3,
+        "price": 52
+      },
+      {
+        "productId": "p3",
+        "name": "تي شيرت",
+        "quantity": 1,
+        "price": 458
+      }
+    ],
+    "total": 2214,
+    "status": "قيد المراجعة",
+    "date": "2026-04-26T12:47:08.355Z"
+  }
+]
